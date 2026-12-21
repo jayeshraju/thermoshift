@@ -8,4 +8,10 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/testSetup.js',
   },
+  build: {
+  rollupOptions: {
+    maxParallelFileOps: 5
+  }
+}
 });
+
