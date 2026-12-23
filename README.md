@@ -32,7 +32,7 @@ React + Vite (Amplify) -> API Gateway HTTP API -> AWS Lambda (Python 3.12) -> Dy
 
 ### 1. Backend
 ```powershell
-cd thermoshift\backend
+cd backend
 python -m pip install -r requirements.txt
 copy .env.example .env
 python app.py
@@ -41,7 +41,7 @@ The local API runs at `http://127.0.0.1:8000`.
 
 ### 2. Frontend
 ```powershell
-cd thermoshift\frontend
+cd frontend
 npm install
 copy .env.example .env
 npm run dev
@@ -61,7 +61,7 @@ Full SAM + Amplify deployment, Free-Tier cost posture, billing alerts, and rollb
 ## Testing
 ```powershell
 # Backend unit & integration tests
-python -m unittest discover -s thermoshift/backend -t thermoshift/backend -p "test_*.py" -v
+python -m unittest discover -s backend -t backend -p "test_*.py" -v
 
 # Frontend component tests
 npm --prefix thermoshift/frontend test
