@@ -7,7 +7,7 @@
 
 ## 1. Deploy Backend (AWS SAM)
 ```powershell
-cd thermoshift\backend
+cd backend
 sam validate --lint
 sam build
 sam deploy --guided --region ap-south-1
