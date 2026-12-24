@@ -195,6 +195,10 @@ def assess_shift(
 def _validate_iso_date(val: str | None, field_name: str) -> str | None:
     if not val:
         return None
+    # strptime accepts some non-zero-padded values (for example, 2026-1-2).
+    # Enforce the documented YYYY-MM-DD wire format before validating the date.
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", val):
+        raise ValueError(f"{field_name} must be in YYYY-MM-DD format.")
     try:
         datetime.strptime(val, "%Y-%m-%d")
         return val
