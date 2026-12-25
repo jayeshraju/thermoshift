@@ -155,9 +155,11 @@ class OpenMeteoProvider(WeatherProvider):
 
         if target_date is not None:
             try:
-                datetime.strptime(target_date, "%Y-%m-%d")
-            except ValueError as exc:
+                parsed_date = datetime.strptime(target_date, "%Y-%m-%d")
+            except (TypeError, ValueError) as exc:
                 raise ValueError("Date filter must be in YYYY-MM-DD format.") from exc
+            if parsed_date.strftime("%Y-%m-%d") != target_date:
+                raise ValueError("Date filter must be in YYYY-MM-DD format.")
 
         params = {
             "latitude": latitude,
