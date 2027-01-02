@@ -150,7 +150,12 @@ class OpenMeteoProvider(WeatherProvider):
         city_label: str,
         target_date: str | None = None,
     ) -> dict[str, Any]:
-        if not (-90.0 <= latitude <= 90.0) or not (-180.0 <= longitude <= 180.0):
+        if (
+            not math.isfinite(latitude)
+            or not math.isfinite(longitude)
+            or not (-90.0 <= latitude <= 90.0)
+            or not (-180.0 <= longitude <= 180.0)
+        ):
             raise ValueError("Latitude must be between -90 and 90, and longitude between -180 and 180.")
 
         if target_date is not None:
