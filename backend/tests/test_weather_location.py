@@ -68,6 +68,25 @@ class OpenMeteoProviderTests(unittest.TestCase):
             provider.search_locations("a" * 101)
 
     @patch("src.services.open_meteo._fetch_json")
+    def test_get_weather_rejects_non_finite_coordinates_without_request(self, mock_fetch):
+        provider = OpenMeteoProvider()
+        invalid_coordinates = (
+            (float("nan"), 0.0),
+            (float("inf"), 0.0),
+            (float("-inf"), 0.0),
+            (0.0, float("nan")),
+            (0.0, float("inf")),
+            (0.0, float("-inf")),
+        )
+
+        for latitude, longitude in invalid_coordinates:
+            with self.subTest(latitude=latitude, longitude=longitude):
+                with self.assertRaises(ValueError):
+                    provider.get_weather(latitude, longitude, "Invalid")
+
+        mock_fetch.assert_not_called()
+
+    @patch("src.services.open_meteo._fetch_json")
     def test_get_weather_preserves_missing_values_and_distinguishes_observed(self, mock_fetch):
         mock_fetch.return_value = {
             "timezone": "Asia/Kolkata",
